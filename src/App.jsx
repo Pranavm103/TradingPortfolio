@@ -206,11 +206,12 @@ function Contact() {
           </ul>
 
           <div className="mt-6">
-            <a href={`mailto:hello@example.com?subject=Client%20Inquiry&body=Hi%20${encodeURIComponent(profile.name)}%2C%0A%0AI%20want%20to%20discuss%20account%20handling%20services.`} className="inline-flex items-center gap-2 bg-sky-600 text-white px-4 py-2 rounded-lg shadow">Email to Enquire</a>
+            <a href={`mailto:vivekanandsuvarnakar@gmail.com?subject=Client%20Inquiry&body=Hi%20${encodeURIComponent(profile.name)}%2C%0A%0AI%20want%20to%20discuss%20account%20handling%20services.`} className="inline-flex items-center gap-2 bg-sky-600 text-white px-4 py-2 rounded-lg shadow">Email to Enquire</a>
           </div>
         </div>
 
-        <form className="p-6 bg-white rounded-lg shadow" onSubmit={(e) => { e.preventDefault(); window.location.href = `mailto:hello@example.com?subject=New%20Lead&body=Name:%20${encodeURIComponent(e.target.name.value)}%0AEmail:%20${encodeURIComponent(e.target.email.value)}%0APhone:%20${encodeURIComponent(e.target.phone.value)}%0AMessage:%20${encodeURIComponent(e.target.message.value)}`; }}>
+        <form name="contact" method="POST" data-netlify="true" className="p-6 bg-white rounded-lg shadow" onSubmit={(e) => { e.preventDefault(); window.location.href = `mailto:vivekanandsuvarnakar@gmail.com?subject=New%20Lead&body=Name:%20${encodeURIComponent(e.target.name.value)}%0AEmail:%20${encodeURIComponent(e.target.email.value)}%0APhone:%20${encodeURIComponent(e.target.phone.value)}%0AMessage:%20${encodeURIComponent(e.target.message.value)}`; }}>
+          <input type="hidden" name="form-name" value="contact" />
           <div className="grid grid-cols-1 gap-3">
             <label className="text-sm">Name</label>
             <input name="name" required className="border px-3 py-2 rounded" />
